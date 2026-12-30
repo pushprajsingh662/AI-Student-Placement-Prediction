@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Placement Prediction System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">🎓</div>
+    <div>
+        <h1>Student Placement Prediction System</h1>
+        <p>Smart insights for your placement journey</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Student Details Form -->
+    <section class="form-card">
+        <h2>👨‍🎓 Student Details</h2>
+        <p class="muted">
+            Enter your academic and skill details.
+        </p>
+
+        <form id="placement-form">
+
+            <label for="student_name">Student Name</label>
+            <input type="text"
+                   id="student_name"
+                   placeholder="Enter your name"
+                   maxlength="100">
+
+            <label for="CGPA">CGPA (out of 10)</label>
+            <input type="number"
+                   id="CGPA"
+                   min="0"
+                   max="10"
+                   step="0.1"
+                   value="7.5"
+                   required>
+
+            <label for="Internships">Number of Internships</label>
+            <input type="number"
+                   id="Internships"
+                   min="0"
+                   max="50"
+                   step="1"
+                   value="1"
+                   required>
+
+            <label for="Projects">Number of Projects</label>
+            <input type="number"
+                   id="Projects"
+                   min="0"
+                   max="100"
+                   step="1"
+                   value="2"
+                   required>
+
+            <label for="Workshops/Certifications">
+                Workshops / Certifications
+            </label>
+            <input type="number"
+                   id="Workshops/Certifications"
+                   min="0"
+                   max="100"
+                   step="1"
+                   value="1"
+                   required>
+
+            <label for="AptitudeTestScore">
+                Aptitude Test Score (0–100)
+            </label>
+            <input type="number"
+                   id="AptitudeTestScore"
+                   min="0"
+                   max="100"
+                   step="1"
+                   value="70"
+                   required>
+
+            <label for="SoftSkillsRating">
+                Soft Skills Rating (0–5)
+            </label>
+            <input type="number"
+                   id="SoftSkillsRating"
+                   min="0"
+                   max="5"
+                   step="0.1"
+                   value="3.5"
+                   required>
+
+            <label for="ExtracurricularActivities">
+                Extracurricular Activities
+            </label>
+            <select id="ExtracurricularActivities" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label for="PlacementTraining">
+                Placement Training
+            </label>
+            <select id="PlacementTraining" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <!-- SSC and HSC fields removed from the visible form.
+                 Existing backend compatibility is handled in script.js. -->
+
+            <button type="submit" id="predict-btn">
+                ✨ Predict Placement
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Performance Dashboard -->
+    <section class="dashboard">
+
+        <div class="welcome-card">
+            <p class="eyebrow">PERFORMANCE DASHBOARD</p>
+            <h2>Placement Insights</h2>
+            <p class="muted">
+                Your prediction and student profile will appear here.
+            </p>
+        </div>
+
+        <!-- Student Stats -->
+        <div class="stats">
+
+            <div class="stat blue">
+                <span>📘 CGPA</span>
+                <h2 id="show-cgpa">7.5 / 10</h2>
+            </div>
+
+            <div class="stat green">
+                <span>🧠 Aptitude</span>
+                <h2 id="show-aptitude">70 / 100</h2>
+            </div>
+
+            <div class="stat purple">
+                <span>💻 Projects</span>
+                <h2 id="show-projects">2</h2>
+            </div>
+
+            <div class="stat orange">
+                <span>💼 Internships</span>
+                <h2 id="show-internships">1</h2>
+            </div>
+
+        </div>
+
+        <!-- Prediction Result -->
+        <div class="result-card"
+             id="result-card"
+             aria-live="polite">
+
+            <p class="eyebrow">ML PLACEMENT PREDICTION</p>
+
+            <h2 id="prediction">Awaiting Student Details</h2>
+
+            <p id="result-message">
+                Fill the form and click Predict Placement.
+            </p>
+
+            <div id="confidence-box" class="hidden">
+
+                <div class="confidence-label">
+                    <span>Model confidence for predicted class</span>
+                    <strong id="confidence">--</strong>
+                </div>
+
+                <div class="progress">
+                    <div id="progress-bar"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Dynamic Improvement Tips -->
+        <div class="tips-card">
+
+            <h2>💡 Personalized Improvement Tips</h2>
+
+            <p class="muted">
+                Suggestions based on your academic performance,
+                aptitude, projects and experience.
+            </p>
+
+            <div id="suggestions-list">
+
+                <div class="tip">
+                    <h3>📌 Ready to improve?</h3>
+                    <p>
+                        Submit your details to receive personalized
+                        suggestions for your placement preparation.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Student Profile Report -->
+        <div class="report-card">
+
+            <div class="report-header">
+                <h2>📄 Student Profile Report</h2>
+
+                <button id="download-btn"
+                        class="download-btn"
+                        type="button"
+                        disabled>
+                    Download CSV
+                </button>
+            </div>
+
+            <p id="report-placeholder" class="muted">
+                Submit the form to generate your report.
+            </p>
+
+            <div class="table-wrap">
+                <table id="profile-table" class="hidden">
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            This is an ML-based estimate, not a guarantee of employment.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    Built with HTML · CSS · JavaScript · Python · Machine Learning
+</footer>
+
+</body>
+</html>
